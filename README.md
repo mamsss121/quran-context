@@ -1,6 +1,6 @@
 # Quran Context
 
-A simple phone web app for reading the Quran with context:
+A simple web app for phone and Mac for reading the Quran with context:
 
 - **Surah list**: all 114 surahs, searchable, plus a list of the 240 hizb quarters.
 - **Context of revelation**: Maududi's introduction to each surah (from *Tafhim al-Qur'an*), split into sections.
@@ -46,9 +46,13 @@ Upload the `app/` folder to any static host (GitHub Pages, Netlify, Cloudflare P
 - **iPhone (Safari)**: Share → Add to Home Screen.
 - **Android (Chrome)**: menu → Install app / Add to Home screen.
 
+- **Mac**: Safari → File → Add to Dock, or the install icon in Chrome's address bar.
+
+On screens 900px and wider the surah list becomes a sidebar; from 1200px the explanation stays docked on the right. Keys: `←` `→` previous/next verse, `/` search, `Esc` close.
+
 To read without internet, tap "Save everything for offline reading" at the bottom of the home screen once (about 16 MB).
 
-When you change the app's code, bump `VERSION` in `app/sw.js` so phones pick up the new version.
+Code changes and `data/index.json` (lists, summaries) reach installed apps on their own. Bump `VERSION` in `app/sw.js` only when files in `data/s`, `data/brief` or `data/detailed` change: it clears saved content, so people must save for offline again.
 
 ## Status
 
